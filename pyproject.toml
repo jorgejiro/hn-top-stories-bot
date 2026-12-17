@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,12 @@ name = "hn-top-stories-bot"
 version = "0.1.0"
 description = "Telegram bot that posts Hacker News stories reaching a score threshold to a channel."
 requires-python = ">=3.12"
+license = "Unlicense"
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/jorgejiro/hn-top-stories-bot"
+Channel = "https://t.me/hacker_news_top_stories"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.4"]

@@ -4,7 +4,7 @@ FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
-# Non-root user. UID/GID 1000 match the owner of the bind-mounted data directory on the VPS.
+# Non-root user. UID/GID 1000 match the usual owner of a bind-mounted ./data directory.
 RUN groupadd -g 1000 app \
     && useradd -u 1000 -g app -M -s /usr/sbin/nologin app \
     && mkdir -p /data \

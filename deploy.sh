@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# Deploy the bot to the VPS (SSH alias 'vps').
+# Maintainer script: deploy @hacker_news_top_stories to its VPS (SSH alias 'vps').
+# To run your own copy, follow "Run your own" in README.md instead.
 #
 # Installs into /home/jorgejiro/apps/hn-top-stories-bot, deliberately OUTSIDE
 # /home/jorgejiro/vps-config: the homelab vps/deploy.sh runs 'rsync --delete' there.
@@ -40,7 +41,7 @@ fi
 
 # 2. Token available in Bitwarden (checked without ever printing it).
 if ! command -v con-claves &>/dev/null; then
-    log_error "con-claves not found. See ~/dev/bws/CLAUDE.md."
+    log_error "con-claves (Bitwarden Secrets Manager helper) not found."
     exit 1
 fi
 if ! con-claves "test -n \"\${${SECRET_NAME}:-}\"" &>/dev/null; then

@@ -5,7 +5,7 @@ services:
     container_name: hn-top-stories-bot
     restart: unless-stopped
     # TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. deploy.sh writes this file on the
-    # server from Bitwarden; see the README for running it elsewhere.
+    # server; to run it yourself, create it as shown in the README.
     env_file: .env
     environment:
       - TZ=Europe/Madrid
