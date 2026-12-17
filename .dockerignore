@@ -1,0 +1,15 @@
+.git
+.gitignore
+.atl
+.claude
+.venv
+.env
+.env.*
+data/
+tests/
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+*.md
+deploy.sh

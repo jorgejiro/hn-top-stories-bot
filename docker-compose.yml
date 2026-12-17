@@ -1,0 +1,22 @@
+services:
+  hn-top-stories-bot:
+    build: .
+    image: hn-top-stories-bot:local
+    container_name: hn-top-stories-bot
+    restart: unless-stopped
+    # TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. deploy.sh writes this file on the
+    # server from Bitwarden; see the README for running it elsewhere.
+    env_file: .env
+    environment:
+      - TZ=Europe/Madrid
+      - DATABASE_PATH=/data/bot.db
+      - HEARTBEAT_PATH=/data/heartbeat
+      # Optional, shown with defaults:
+      # - SCORE_THRESHOLD=500
+      # - POLL_INTERVAL_SECONDS=600
+      # - MAX_POSTS_PER_RUN=1
+      # - DISABLE_NOTIFICATION=false
+    volumes:
+      # SQLite record of posted stories. Losing it means reposting what is on the front page.
+      - ${DATA_DIR:-./data}:/data
+    # No ports and no Traefik labels: the bot only makes outbound requests.
